@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-vena-brand="mim" data-vena-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VENA — MIM React Example</title>
+    <link rel="stylesheet" href="../../dist/vena.css" />
+    <link rel="stylesheet" href="./mim-application-card.css" />
+    <style>
+      html,
+      body {
+        min-height: 100%;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="mimPreview">
+      <button class="mimModeToggle" id="mode-toggle" type="button">
+        الوضع الداكن
+      </button>
+
+      <article class="mimApplicationCard">
+        <header class="mimApplicationHeader">
+          <div>
+            <span class="mimEyebrow">طلب مستثمر</span>
+            <h2>شركة التعدين العربية</h2>
+          </div>
+          <span class="mimStatus">قيد المراجعة</span>
+        </header>
+
+        <dl class="mimApplicationMeta">
+          <div>
+            <dt>رقم الطلب</dt>
+            <dd>INV-2026-1048</dd>
+          </div>
+          <div>
+            <dt>المرحلة الحالية</dt>
+            <dd>التقييم الفني</dd>
+          </div>
+          <div>
+            <dt>آخر تحديث</dt>
+            <dd>22 يوليو 2026</dd>
+          </div>
+        </dl>
+
+        <footer class="mimApplicationActions">
+          <button class="mimPrimaryAction" type="button">فتح الطلب</button>
+          <button class="mimSecondaryAction" type="button">عرض السجل</button>
+        </footer>
+      </article>
+    </section>
+
+    <script>
+      const root = document.documentElement;
+      const toggle = document.querySelector("#mode-toggle");
+      toggle.addEventListener("click", () => {
+        const isLight = root.dataset.venaMode === "light";
+        root.dataset.venaMode = isLight ? "dark" : "light";
+        toggle.textContent = isLight ? "الوضع الفاتح" : "الوضع الداكن";
+      });
+    </script>
+  </body>
+</html>
