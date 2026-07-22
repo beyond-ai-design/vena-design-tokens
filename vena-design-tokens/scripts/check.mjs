@@ -1,0 +1,16 @@
+import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
+import { brands, colorModes, setVenaTheme } from "../dist/index.js";
+const css = await readFile(new URL("../dist/vena.css", import.meta.url), "utf8");
+const tokens = JSON.parse(await readFile(new URL("../dist/tokens.json", import.meta.url), "utf8"));
+assert.deepEqual(brands, ["vena", "untitled", "humain", "mim"]);
+assert.deepEqual(colorModes, ["light", "dark"]);
+assert.match(css, /\[data-vena-brand="mim"\]/);
+assert.match(css, /\[data-vena-mode="dark"\]/);
+assert.match(css, /--vena-colors-background-bg-primary:/);
+assert.ok(Object.keys(tokens).length > 0);
+const target = { dataset: {} };
+setVenaTheme({ brand: "mim", mode: "dark", target });
+assert.deepEqual(target.dataset, { venaBrand: "mim", venaMode: "dark" });
+assert.throws(() => setVenaTheme({ brand: "invalid", target }), /Unknown VENA brand/);
+console.log("VENA package checks passed.");
