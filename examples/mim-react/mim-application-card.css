@@ -1,0 +1,94 @@
+.mimPreview {
+  min-height: 100%;
+  padding: var(--vena-spacing-4xl);
+  color: var(--vena-colors-text-text-primary-900);
+  background: var(--vena-colors-background-bg-tertiary);
+  font-family: var(--vena-font-family-font-family-body);
+}
+
+.mimModeToggle {
+  margin-block-end: var(--vena-spacing-xl);
+  color: var(--vena-colors-text-text-brand-secondary-700);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.mimApplicationCard {
+  max-width: var(--vena-width-xl);
+  padding: var(--vena-spacing-3xl);
+  background: var(--vena-colors-background-bg-primary);
+  border: 1px solid var(--vena-colors-border-border-secondary);
+  border-radius: var(--vena-radius-xl);
+  box-shadow: 0 1px 2px var(--vena-colors-effects-shadows-shadow-xs);
+}
+
+.mimApplicationHeader,
+.mimApplicationActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--vena-spacing-lg);
+}
+
+.mimApplicationHeader h2 {
+  margin: var(--vena-spacing-xs) 0 0;
+  font-size: var(--vena-font-size-text-xl);
+  line-height: var(--vena-line-height-text-xl);
+}
+
+.mimEyebrow,
+.mimApplicationMeta dt {
+  color: var(--vena-colors-text-text-tertiary-600);
+  font-size: var(--vena-font-size-text-sm);
+}
+
+.mimStatus {
+  padding: var(--vena-spacing-xs) var(--vena-spacing-lg);
+  color: var(--vena-colors-text-text-brand-secondary-700);
+  background: var(--vena-colors-background-bg-brand-primary);
+  border-radius: var(--vena-radius-full);
+}
+
+.mimApplicationMeta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--vena-spacing-xl);
+  margin-block: var(--vena-spacing-3xl);
+  padding-block: var(--vena-spacing-xl);
+  border-block: 1px solid var(--vena-colors-border-border-secondary);
+}
+
+.mimApplicationMeta dd {
+  margin: var(--vena-spacing-xs) 0 0;
+}
+
+.mimApplicationActions {
+  justify-content: flex-start;
+}
+
+.mimPrimaryAction,
+.mimSecondaryAction {
+  min-height: 40px;
+  padding-inline: var(--vena-spacing-xl);
+  border-radius: var(--vena-radius-md);
+  cursor: pointer;
+}
+
+.mimPrimaryAction {
+  color: var(--vena-colors-text-text-white);
+  background: var(--vena-colors-background-bg-brand-solid);
+  border: 1px solid var(--vena-colors-background-bg-brand-solid);
+}
+
+.mimSecondaryAction {
+  color: var(--vena-colors-text-text-secondary-700);
+  background: var(--vena-colors-background-bg-primary);
+  border: 1px solid var(--vena-colors-border-border-primary);
+}
+
+@media (max-width: 640px) {
+  .mimApplicationMeta {
+    grid-template-columns: 1fr;
+  }
+}

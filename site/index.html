@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en" data-vena-brand="vena">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="VENA semantic color token documentation." />
+  <title>VENA Tokens — Color usage guide</title>
+  <link rel="stylesheet" href="./vena.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <a class="logo" href="#top"><b>V</b><span><strong>VENA Tokens</strong><small>Foundation reference</small></span></a>
+    <nav><a href="#colors">Colors</a><a href="#guide">Usage guide</a><a href="#react">React</a></nav>
+    <a class="repo" href="https://github.com/beyond-ai-design/vena-design-tokens">GitHub ↗</a>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="kicker">VENA DESIGN SYSTEM · FOUNDATION</p>
+        <h1>Use color by meaning,<br>not by hex value.</h1>
+        <p class="lead">A practical frontend reference for every semantic color across brands, light mode, and dark mode.</p>
+        <dl><div><dt>737</dt><dd>Variables</dd></div><div><dt>4</dt><dd>Brands</dd></div><div><dt>2</dt><dd>Modes</dd></div></dl>
+      </div>
+      <article class="liveCard" data-vena-mode="light">
+        <small>LIVE TOKEN PREVIEW</small>
+        <div class="successIcon">✓</div>
+        <p>Application status</p>
+        <h2>Technical review complete</h2>
+        <span>The active brand controls every semantic value.</span>
+      </article>
+    </section>
+    <section class="controls">
+      <strong>Preview brand</strong>
+      <div role="group" aria-label="Brand">
+        <button data-brand="vena" aria-label="VENA" aria-pressed="true">V</button>
+        <button data-brand="untitled" aria-label="Untitled UI" aria-pressed="false">U</button>
+        <button data-brand="humain" aria-label="HUMAIN" aria-pressed="false">H</button>
+        <button data-brand="mim" aria-label="MIM" aria-pressed="false">M</button>
+      </div>
+      <p>The same roles resolve to the selected brand while Light and Dark stay independent.</p>
+    </section>
+    <section class="content" id="colors">
+      <div class="sectionTitle"><div><p class="kicker">SEMANTIC COLOR SYSTEM</p><h2>One role. Two modes.</h2></div><p>Choose a token by its UI purpose. Click any row to copy its CSS variable.</p></div>
+      <div class="modes">
+        <article class="mode" data-vena-mode="light"><div class="modeTitle"><b>☀ Light mode</b><span>Default surfaces</span></div><div data-token-target></div></article>
+        <article class="mode" data-vena-mode="dark"><div class="modeTitle"><b>● Dark mode</b><span>Low-light surfaces</span></div><div data-token-target></div></article>
+      </div>
+    </section>
+    <section class="guide" id="guide">
+      <div class="sectionTitle"><div><p class="kicker">DECISION GUIDE</p><h2>Where should each color be used?</h2></div></div>
+      <div class="guideGrid">
+        <article><i>01</i><h3>Text hierarchy</h3><p>Primary for headings and key values. Secondary for body copy. Tertiary for metadata.</p><code>--vena-colors-text-*</code></article>
+        <article><i>02</i><h3>Surface hierarchy</h3><p>Primary for cards, secondary for grouped areas, tertiary for the page canvas.</p><code>--vena-colors-background-*</code></article>
+        <article><i>03</i><h3>Interaction</h3><p>Brand solid for primary actions. Neutral foreground and borders for secondary controls.</p><code>--vena-colors-foreground-*</code></article>
+        <article><i>04</i><h3>Feedback</h3><p>Success, warning, and error always communicate state—not brand decoration.</p><code>--vena-colors-*-success-*</code></article>
+      </div>
+    </section>
+    <section class="content codeArea" id="react">
+      <div class="sectionTitle"><div><p class="kicker">REACT INTEGRATION</p><h2>Apply a theme in two lines.</h2></div></div>
+      <div class="codeGrid">
+        <pre><code>import "@vena/design-tokens/css";
+import { setVenaTheme } from "@vena/design-tokens";
+
+setVenaTheme({ brand: "mim", mode: "light" });</code></pre>
+        <pre><code>.primaryAction {
+  color: var(--vena-colors-text-text-white);
+  background: var(--vena-colors-background-bg-brand-solid);
+  border-radius: var(--vena-radius-md);
+}</code></pre>
+      </div>
+    </section>
+  </main>
+  <footer><strong>VENA Design Tokens</strong><span>Figma is the source of truth. Product code uses semantic tokens.</span></footer>
+  <script src="./app.js"></script>
+</body>
+</html>
