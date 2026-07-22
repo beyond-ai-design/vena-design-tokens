@@ -99,6 +99,11 @@ JSON output, and theme helper.
 See docs/UPDATING_TOKENS.md for the Figma-to-code workflow and CONTRIBUTING.md
 for repository rules.
 
+## Examples
+
+- examples/mim-react: Arabic RTL investor-application card using the MIM brand
+  in both light and dark modes.
+
 ## Source of truth
 
 Do not manually edit src/generated. Those files are exported from
